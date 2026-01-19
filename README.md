@@ -10,9 +10,9 @@
 3. [Technology](#technology)
 4. [MVP](#mvp)
 7. [Extension](#extension)
-8. [Class and ERD Diagram](#class-erd-diagram)
+8. [Class Diagram and ERD](#class-erd-diagram)
 9. [Data Dictionary](#data-dictionary)
-10. [Api Route Table (Usage)](#api-routes-table)
+10. [API Route Table](#api-routes-table)
 
 
 <a id="introduction"></a>
@@ -64,16 +64,6 @@ The objective is to enhance learning and skill development as an integral compon
 Design and build an API with CRUD functionality. The database will store ```Movies```, ```Users```, ```Reviews``` (left by ```Users``` about ```Movies```) and ```MovieLists``` created by ```Users```. All ```Reviews``` and ```MovieLists``` will be attached to a specific ```User``` and these should be viewable from their "profile". One should also be able to retrieve all ```Reviews``` of a specific ```Movie```. This functionality will be achieved through a series of one-to-many and many-to-many relationships between these entities, as detailed by the ERD below.
 
 
-**MVP Class Diagram**
-
-![Class Diagram](https://github.com/GJaradat/cinemavericks/assets/99983599/b29bdc72-cbe0-4fcf-b04e-20855d46e95f)
-
-
-**MVP ERD Diagram**
-
-![ERD Diagram](https://github.com/GJaradat/cinemavericks/assets/99983599/3ae17da8-7d76-4c66-a0eb-9bf78b57b141)
-
-
 <a id="extension"></a>
 ## EXTENSIONS:
 - Give ```Movie``` a duration property and write a ```GET``` request that returns ```Movie``` objects filtered by duration
@@ -99,11 +89,11 @@ Design and build an API with CRUD functionality. The database will store ```Movi
 - Allow users to leave comments and likes on reviews (coming soon!)
 
 <a id="class-erd-diagram"></a>
-## Final Class Diagram and ERD Diagram:
+## Class Diagram and ERD:
 **Class Diagram for CinemaMavericks**
 ![Final Class Diagram](https://github.com/moneshadhali/cinemavericks/assets/99983599/d2c3a71f-e745-47b5-8c4d-42f3f992a596)
 
-**ERD Diagram for CinemaMavericks**
+**ERD for CinemaMavericks**
 ![Final ERD Diagram](https://github.com/moneshadhali/cinemavericks/assets/99983599/8bf2778a-a177-40c3-886e-b1540eea8f4d)
 
 Entity Relationship Diagram (ERD) and Class Diagram - Both MVP and Extension :
@@ -164,53 +154,50 @@ https://excalidraw.com/#room=4bc1651ba3f81fbe936c,Ud0mJ7-NPaNVfieqM0HqCw
 ## API Routes Table
  **MovieAPI Routes**
 
-| Route Name                    | URL                                   | Example Permitted Request                          | Example Response         |
-|-------------------------------|---------------------------------------|----------------------------------------------------|--------------------------|
-| Movie Index	                  | localhost:8080movies	                            	| GET /movies                	                       | { "movies": [...] }      |
-| View Movie	                  | localhost:8080/movies/:id	                        	| GET /movies/movie1                                 | { "id": [...] }          |
-| Add Movie	                    | localhost:8080/movies	                            	| POST /movies	                                     | { "id": [...] }          |
-| Edit Movie	                  | localhost:8080/movies/:id	                          | PATCH /movies/1  	                                 | { "id": [...] }          |
-| Reviews of a Movie	          | localhost:8080/movies/:id/reviews	                  | GET /movies/1/reviews	                             | { "reviews": [...] }     |
-| Movie's movieLists  	        | localhost:8080/movies/:id/movieLists	 	            | GET /movies/10/movieLists                          | { "movieLists": [...] }  |
-| Filter movies by rating	      | localhost:8080/movies?minRating	                    | GET	/movies/filterByRating	                       | { "movies": [...] }      |
-| Filter movies by genre	      | localhost:8080/movies/filterByGenre?genre=?	        | GET /movies/filterByGenre?genre=COMEDY	           | { "movies": [...] }      |
-| Filter movies by duration	    | localhost:8080/movies/filterByDuration?minDuration	| GET /movies/filterByDuration                	     | { "movies": [...] }      |
-| Sort reviews by time	        | localhost:8080/movies/:id/reviews/sort?timeOrder	 	| GET /movies/10/reviews/sortnewest                  | { "reviews": [...] }     |
+No| Route Name                    | URL                                   | Example Permitted Request                          | Example Response         |
+--|-------------------------------|---------------------------------------|----------------------------------------------------|--------------------------|
+1 | Movie Index	                  | localhost:8080movies	                            	| GET /movies                	                       | [ {}, {}, ... ]   |
+2 | View Movie	                  | localhost:8080/movies/:id	                        	| GET /movies/movie1                                 | {}          |
+3 | Add Movie	                    | localhost:8080/movies	                            	| POST /movies	                                     | {}          |
+4 | Edit Movie	                  | localhost:8080/movies/:id	                          | PATCH /movies/1  	                                 | {}          |
+5 | Reviews of a Movie	          | localhost:8080/movies/:id/reviews	                  | GET /movies/1/reviews	                             | [ {}, {}, ... ]   |
+6 | Movie's movieLists  	        | localhost:8080/movies/:id/movieLists	 	            | GET /movies/10/movieLists                          | [ {}, {}, ... ]  |
+7 | Filter movies by rating	      | localhost:8080/movies?minRating	                    | GET	/movies/filterByRating	                       | [ {}, {}, ... ]   |
+8 | Filter movies by genre	      | localhost:8080/movies/filterByGenre?genre=?	        | GET /movies/filterByGenre?genre=COMEDY	           | [ {}, {}, ... ]  |
+9 | Filter movies by duration	    | localhost:8080/movies/filterByDuration?minDuration	| GET /movies/filterByDuration                	     | [ {}, {}, ... ]  |
+10| Sort reviews by time	        | localhost:8080/movies/:id/reviews/sort?timeOrder	 	| GET /movies/10/reviews/sortnewest                  | [ {}, {}, ... ]   |
 
 
 **UserAPI Routes**
 
-| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
-|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
-| Get all Users                           | localhost:8080/users                             | GET /users                	                      | { "id": "1", ... }, ...  |
-| Get specific User	                      | localhost:8080/users/:id                       	 | GET /users/1	                                    | { "id": "1", ... }       |
-| Get all Reviews by User                 | localhost:8080/users/:id/reviews                 | GET /users/1/reviews                             | { "id": "review1",...}   |
-| Get all Reviews by User Sorted by Time	| localhost:8080/users/:id/reviews/sortnewest      | GET /users/2/reviews/sortnewest                  | { "id": "review1", ... } |
-| Get all MovieLists by User	            | localhost:8080/users/:id/movieLists              | GET /users/1/movieLists                           | { "id": "1", ... }      |
-| Post User	                              | localhost:8080/users	                           | POST /users	                                    | { "id": "user100", ... } |
-| Delete User	                            | localhost:8080/users/:id	                       | DELETE /users/6	                                | No Content               |
-| Patch User	                            | localhost:8080/users/:id                         | PATCH /users/7	                                  | { "id": "user1", ... }   |
+No| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
+--|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
+1 | Get all Users                           | localhost:8080/users                             | GET /users                	                      | [ {}, {}, ... ]  |
+2 | Get specific User	                      | localhost:8080/users/:id                       	 | GET /users/1	                                    | {}     |
+3 | Get all Reviews by User                 | localhost:8080/users/:id/reviews                 | GET /users/1/reviews                             | [ {}, {}, ... ]   |
+4 | Get all Reviews by User Sorted by Time	| localhost:8080/users/:id/reviews/sortnewest      | GET /users/2/reviews/sortnewest                  | [ {}, {}, ... ] |
+5 | Get all MovieLists by User	            | localhost:8080/users/:id/movieLists              | GET /users/1/movieLists                          | [ {}, {}, ... ]   |
+6 | Post User	                              | localhost:8080/users	                           | POST /users	                                    | {} |
+7 | Delete User	                            | localhost:8080/users/:id	                       | DELETE /users/6	                                | null               |
+8 | Patch User	                            | localhost:8080/users/:id                         | PATCH /users/7	                                  | {}   |
 
 
 **ReviewAPI Routes**
 
-| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
-|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
-| Post Review                             | localhost:8080/reviews             | POST /reviews                	                  | { "id": ...}             |
-| Patch Review	                          | localhost:8080/reviews/:id         | PATCH /reviews/4                                 | { "id": "review4", ... } |
-| Delete Review                           | localhost:8080/reviews/:id         | DELETE /reviews/1                                | No Content               |
+No| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
+--|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
+1 | Post Review                             | localhost:8080/reviews             | POST /reviews                	                  | {}                       |
+2 | Patch Review	                          | localhost:8080/reviews/:id         | PATCH /reviews/4                                 | {}                       |
+3 | Delete Review                           | localhost:8080/reviews/:id         | DELETE /reviews/1                                | null               |
 
 **MovieListsAPI Routes**
 
-| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
-|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
-| Get all MovieLists (only public ones)   | localhost:8080/movielists                        | GET /movielists                	                | { "id": "list1", ... }   |
-| Get specific MovieList                  | localhost:8080/movielists/:id                    | GET /movielists/1                                | { "id": "title", ... }   |
-| Post MovieList                          | localhost:8080/movielists                        | POST /movielists                                 | { "id": "title", ... }   |
-| Toggle movie list privacy setting	      | localhost:8080/movielists/:id/setPublic?         | PATCH /movielists/8/setPublicfalse               | { "id": "title", ... }   |
-| Add movie to List                       | localhost:8080/movielists/:id/addMovies	         | PATCH /movielists/1/addMovies                    | { "id": ..., "movies" }  |
-| Remove movie from List                  | localhost:8080/movielists/:id/removeMovies	     | PATCH /movielists/1/removeMovies                 | { "id": ..., "movies" }  |
-| Delete movielist                        | localhost:8080/movielists/:id/            	     | PATCH /movielists/1/                             | MovieList Deleted        |
-
-
-
+No| Route Name                              | URL                                | Example Permitted Request                        | Example Response         |
+--|-----------------------------------------|------------------------------------|--------------------------------------------------|--------------------------|
+1 | Get all MovieLists (only public ones)   | localhost:8080/movielists                        | GET /movielists                	                | [ {}, {}, ... ]   |
+2 | Get specific MovieList                  | localhost:8080/movielists/:id                    | GET /movielists/1                                | {} |
+3 | Post MovieList                          | localhost:8080/movielists                        | POST /movielists                                 | {}   |
+4 | Toggle movie list privacy setting	      | localhost:8080/movielists/:id/setPublic?         | PATCH /movielists/8/setPublicfalse               | {} |
+5 | Add movie to List                       | localhost:8080/movielists/:id/addMovies	         | PATCH /movielists/1/addMovies                    | {}  |
+6 | Remove movie from List                  | localhost:8080/movielists/:id/removeMovies	     | PATCH /movielists/1/removeMovies                 | [ {}, {}, ... ]  |
+7 | Delete movielist                        | localhost:8080/movielists/:id/            	     | PATCH /movielists/1/                             | MovieList Deleted        |
